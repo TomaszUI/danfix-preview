@@ -115,6 +115,6 @@ footer{border-top:1px solid var(--line);padding:42px 0;background:#090e19;color:
 document.getElementById("year").textContent=new Date().getFullYear();
 const menu=document.getElementById("menu"),nav=document.getElementById("nav");menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",open)});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false")}));
 </script>
-<script src="assets/danfix-form.js?v=2" defer></script>
+<script src="assets/danfix-form.js?v=3" defer></script>
 <script src="particles.js?v=5" defer></script>
 </body></html>
