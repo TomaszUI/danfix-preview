@@ -8,6 +8,21 @@
   if (!form || !status || !button) return;
   let requestId = null;
 
+  // Match an inquiry to the service page the visitor came from.
+  // This only preselects an existing form option; it does not track visitors.
+  const service = new URLSearchParams(window.location.search).get("service");
+  const serviceTypes = {
+    macbook: "PC / bærbar",
+    laptop: "PC / bærbar",
+    ps5: "Spillkonsoll",
+    kontroller: "Spillkonsoll",
+    kretskort: "Annen elektronikk"
+  };
+  const typeSelect = document.getElementById("type");
+  if (typeSelect && Object.prototype.hasOwnProperty.call(serviceTypes, service)) {
+    typeSelect.value = serviceTypes[service];
+  }
+
   function message(text, success = false) {
     status.textContent = text;
     status.setAttribute("data-state", success ? "success" : "info");
