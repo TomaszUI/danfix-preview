@@ -13,8 +13,20 @@
     status.setAttribute("data-state", success ? "success" : "info");
   }
 
+  // Tailscale devices may resolve a public Funnel name to a tailnet IP.
+  // Modern Chromium then requires explicit Local Network Access permission.
+  // Regular visitors use the public HTTPS route without any extra permission.
+  async function apiFetch(url, options = {}) {
+    try {
+      return await fetch(url, { mode: "cors", ...options });
+    } catch (error) {
+      if (!(error instanceof TypeError)) throw error;
+      return fetch(url, { mode: "cors", ...options, targetAddressSpace: "local" });
+    }
+  }
+
   async function challengeSolution() {
-    const response = await fetch(BASE + "/api/challenge", { cache: "no-store", mode: "cors" });
+    const response = await apiFetch(BASE + "/api/challenge", { cache: "no-store" });
     if (!response.ok) throw new Error("challenge_unavailable");
     const data = await response.json();
     if (!data.challenge || data.difficulty !== 4) throw new Error("challenge_invalid");
@@ -58,8 +70,8 @@
       body.append("website", document.getElementById("website")?.value || "");
       body.append("pow_token", proof.token);
       body.append("pow_answer", proof.answer);
-      const response = await fetch(BASE + "/api/requests", {
-        method: "POST", mode: "cors", body
+      const response = await apiFetch(BASE + "/api/requests", {
+        method: "POST", body
       });
       const result = await response.json();
       if (!response.ok || !result.ok || !result.ticket_id) {
