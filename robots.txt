@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://danfix.no/sitemap.xml
+Sitemap: https://www.danfix.no/sitemap.xml
