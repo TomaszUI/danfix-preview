@@ -16,7 +16,8 @@
     laptop: "PC / bærbar",
     ps5: "Spillkonsoll",
     kontroller: "Spillkonsoll",
-    kretskort: "Annen elektronikk"
+    kretskort: "Annen elektronikk",
+    drone: "Annen elektronikk"
   };
   const typeSelect = document.getElementById("type");
   if (typeSelect && Object.prototype.hasOwnProperty.call(serviceTypes, service)) {
