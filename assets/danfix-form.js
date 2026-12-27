@@ -16,6 +16,7 @@
     laptop: "PC / bærbar",
     ps5: "Spillkonsoll",
     ps4: "Spillkonsoll",
+    switch: "Spillkonsoll",
     kontroller: "Spillkonsoll",
     kretskort: "Annen elektronikk",
     drone: "Annen elektronikk"
